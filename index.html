@@ -401,7 +401,7 @@ function pageMaps(layer){
       <p>${L.about}</p>
       ${legend}
       <h3>${title}</h3>
-      <div class="rows">${ranked.map(d => `<span>${esc(d.name || d.place)}</span><div class="bar" style="width:${Math.max(4, L.val(d)/max*100)}%;background:${L.col(d)}"></div><span class="v">${MAPSTATE.layer === 'quake' ? 'M' + d.mag.toFixed(1) : MAPSTATE.layer === 'flood' ? Math.round(L.val(d)) + '%' : MAPSTATE.layer === 'air' ? d.aqi : MAPSTATE.layer === 'humid' ? d.h + '%' : MAPSTATE.layer === 'rain' ? d.prob + '%' : Math.round(d.t) + '°C'}</span>`).join('')}</div>
+      ${ranked.length ? '' : `<p class="mute">Nothing above M2.5 in ${REGIONS[MAPSTATE.reg].label} this week. Try South Asia or World.</p>`}<div class="rows">${ranked.map(d => `<span>${esc(d.name || d.place)}</span><div class="bar" style="width:${Math.max(4, L.val(d)/max*100)}%;background:${L.col(d)}"></div><span class="v">${MAPSTATE.layer === 'quake' ? 'M' + d.mag.toFixed(1) : MAPSTATE.layer === 'flood' ? Math.round(L.val(d)) + '%' : MAPSTATE.layer === 'air' ? d.aqi : MAPSTATE.layer === 'humid' ? d.h + '%' : MAPSTATE.layer === 'rain' ? d.prob + '%' : Math.round(d.t) + '°C'}</span>`).join('')}</div>
     </div></div>`;
   area.querySelectorAll('.seg button').forEach(b => b.onclick = () => { MAPSTATE.reg = b.dataset.r; pageMaps(); });
   drawMap($('#bigMap'), {reg:MAPSTATE.reg, layer:MAPSTATE.layer, points:pts, col:L.col,
