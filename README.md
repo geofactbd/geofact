@@ -11,7 +11,7 @@ Run locally: `python3 -m http.server` and open http://localhost:8000.
 
 ## Adding a video
 
-Open `videos.json` on GitHub, click the pencil (Edit), and add a block like this (keep the commas between blocks):
+Open `videos.json` on GitHub, click Edit, and add a block like this (commas between blocks):
 
 ```json
 {
@@ -27,3 +27,7 @@ Open `videos.json` on GitHub, click the pencil (Edit), and add a block like this
 
 Subjects: Weather & climate, Rivers & floods, Earthquakes & plates, Oceans & sea level, Air & health, Space & night Earth.
 Maps: weather, rain, temp, humid, air, flood, quake, sea, enso, hazards, night.
+
+## Languages
+
+UI text lives in `i18n.json` (Hindi, Urdu, Arabic, French, German, Spanish); Bangla is inline in `index.html`. Urdu and Arabic switch the page to right-to-left.
