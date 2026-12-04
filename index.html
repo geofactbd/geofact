@@ -14,6 +14,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1512);--soft:light-dark(#eef5f1,#13211c);--line:light-dark(#d5e3dc,#24372f);--ink:light-dark(#0f1d18,#e8f1ec);--mute:light-dark(#4d6159,#9fb5ab);--green:light-dark(#0b5d43,#3fb88a);--deep:light-dark(#063a2a,#0a2a1f);--river:light-dark(#1f6fb8,#5aa6ec);--red:light-dark(#d62839,#ff5d6c);--land:light-dark(#e4ece7,#1a2a24);--landB:light-dark(#c5d4cc,#2b4038);--sea:light-dark(#f3f8fb,#0a1418);--bd:light-dark(#cfe6da,#21483a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip;margin:0}
 h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
 h1{font-size:clamp(32px,4.6vw,52px);font-weight:800}
@@ -77,7 +78,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:500 13px "Hin
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .post{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px}
 .post .thumb{aspect-ratio:16/9;border-radius:12px;overflow:hidden;position:relative;background:var(--deep)}
-.post .thumb svg{width:100%;height:100%;display:block}
+.post .thumb svg{width:100%;height:100%;display:block}.post .thumb img{position:absolute;inset:0;z-index:1}.post .thumb .play{z-index:2}
 .post h3{font-size:20px}
 .post p{color:var(--mute);font-size:15px;margin:0}
 .play{position:absolute;left:12px;bottom:12px;background:#d62839;color:#fff;border-radius:8px;padding:2px 10px;font-size:13px;font-weight:600}
@@ -109,20 +110,35 @@ input,select,textarea{width:100%;font:16px "Hind Siliguri",sans-serif;padding:10
 .price ul{padding-left:18px;margin:0;color:var(--mute)}
 .price.feat{background:var(--deep);color:#fff;border-color:var(--deep)}
 .price.feat ul{color:#cfe8dc}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-align:center}
+.day i{width:22px;height:22px;border-radius:50%}
+.rng{position:relative;width:10px;height:90px;border-radius:5px;background:var(--soft)}
+.rng span{position:absolute;left:0;right:0;border-radius:5px;background:linear-gradient(#f4845f,#ffd166)}
+.day .v{font-weight:600;font-size:14px;white-space:nowrap}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opts button{min-height:52px;text-align:left;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 17px "Hind Siliguri",sans-serif;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--green)}
+.opts .right{background:#1f9d5522;border-color:#1f9d55}
+.opts .wrong{background:#d6283922;border-color:var(--red)}
+.fact{background:light-dark(#fff8e1,#2a2410);border-color:light-dark(#f2dfa0,#4a3f1a)}
+.fact b{color:light-dark(#8a5a00,#f2c24c)}
+.langbtn{background:#ffffff1f;color:#fff;border:1px solid #ffffff55;border-radius:8px;min-height:36px;padding:0 12px;font:600 14px "Hind Siliguri",sans-serif;cursor:pointer}
+.ytframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:600px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
 footer{background:var(--deep);color:#cfe8dc;font-size:14px}
 footer .inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
 footer a{color:#fff}
 .mute{color:var(--mute)}
 .small{font-size:13px}
-@media(max-width:900px){.hero .inner,.mapshell,.grid2{grid-template-columns:minmax(0,1fr)}.posts,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .fig{min-height:340px}}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.posts,.grid3,footer .inner{grid-template-columns:minmax(0,1fr)}nav{margin-left:0}nav a{padding:6px 9px;font-size:14px}.mapbox .fig{min-height:420px}}
+@media(max-width:900px){.hero .inner,.mapshell,.grid2{grid-template-columns:minmax(0,1fr)!important}.posts,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .fig{min-height:340px}}
+@media(max-width:600px){.top .inner{gap:8px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;order:3;scrollbar-width:none;gap:6px}nav a{white-space:nowrap}.langbtn{margin-left:auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.posts,.grid3,footer .inner{grid-template-columns:minmax(0,1fr)}nav{margin-left:0}nav a{padding:6px 9px;font-size:14px}.mapbox .fig{min-height:420px}}
 </style>
 
 <header class="top wrap"><div class="inner">
   <a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#1f6fb8"/><path d="M8 9c3-2 6 0 7 3s4 3 6 1c1 3-1 7-4 8-2-2-4-1-5 1-3-1-5-4-5-7 2 0 2-3 1-6z" fill="#7fe0b4"/><circle cx="15" cy="15" r="13" fill="none" stroke="#fff" stroke-width="1.5"/></svg>Geo<b>Fact</b></a>
-  <nav id="nav">
-    <a href="#home">Home</a><a href="#maps">Maps</a><a href="#learn">Learn</a><a href="#alerts">School alerts</a><a href="#ask">Ask AI</a><a href="#premium">Premium</a>
-  </nav>
+  <nav id="nav"></nav>
+  <button class="langbtn" id="langBtn" type="button">বাংলা</button>
 </div></header>
 
 <main id="view"><div class="wrap band"><div class="inner"><h1>GeoFact</h1><p>Loading maps…</p></div></div></main>
@@ -140,6 +156,9 @@ footer a{color:#fff}
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const view = $('#view');
+let LANG = 'en'; try { LANG = localStorage.getItem('gf-lang') || 'en'; } catch(e){}
+const T = (en, bn) => LANG === 'bn' && bn ? bn : en;
+const NAV = [['home','Home','হোম'],['area','My area','আমার এলাকা'],['maps','Maps','মানচিত্র'],['learn','Learn','শিখুন'],['quiz','Quiz','কুইজ'],['alerts','School alerts','স্কুল সতর্কতা'],['ask','Ask AI','AI-কে জিজ্ঞাসা'],['premium','Premium','প্রিমিয়াম']];
 
 // name, lat, lon, population (millions, metro, approx), region: b=Bangladesh s=South Asia w=world, sample AQI
 const CITIES = [
@@ -237,17 +256,17 @@ const AQI = [[0,'#3aa757','Good'],[51,'#e8c11c','Moderate'],[101,'#f08a24','Unhe
 const aqiCol = v => AQI.filter(a => v >= a[0]).pop()[1];
 const aqiName = v => AQI.filter(a => v >= a[0]).pop()[2];
 const LAYERS = {
- weather:{name:'Weather now', data:'wx', val:d=>d.t, fmt:d=>WXC(d.code)[0]+', '+Math.round(d.t)+'°C', col:d=>WXC(d.code)[1], about:'Current sky condition at each city, with temperature. Click a dot to see details.', legend:[['Clear','#f4b400'],['Cloudy','#9aa7b0'],['Fog / haze','#a58fd1'],['Rain','#1f6fb8'],['Thunderstorm','#6a1b9a']]},
- rain:{name:'Rain forecast', data:'wx', val:d=>d.prob, fmt:d=>d.prob+'% chance · '+d.rain+' mm', col:d=>ramp([[0,'#e9eef2'],[30,'#9cc7ea'],[60,'#2f7fd0'],[100,'#0b2f7a']])(d.prob), about:'Chance of rain today and expected rain amount. In December Bangladesh is in its dry season, so most of the map stays pale. In the monsoon (June to September) it turns deep blue.', grad:['#e9eef2','#9cc7ea','#2f7fd0','#0b2f7a'], ends:['0%','100%']},
- temp:{name:'Temperature', data:'wx', val:d=>d.t, fmt:d=>d.t+'°C', col:d=>ramp([[-10,'#3b4cc0'],[0,'#6fa8dc'],[12,'#7cc4a4'],[22,'#ffd166'],[30,'#f4845f'],[40,'#b5121b']])(d.t), about:'Air temperature 2 m above the ground, right now.', grad:['#3b4cc0','#6fa8dc','#7cc4a4','#ffd166','#f4845f','#b5121b'], ends:['−10°C','40°C']},
- humid:{name:'Humidity', data:'wx', val:d=>d.h, fmt:d=>d.h+'%', col:d=>ramp([[20,'#f3e3b5'],[60,'#7cc4a4'],[100,'#0b5d8f']])(d.h), about:'Relative humidity: how full of water vapour the air is. Above about 80% the air feels sticky because sweat cannot dry.', grad:['#f3e3b5','#7cc4a4','#0b5d8f'], ends:['20%','100%']},
- air:{name:'Air pollution', data:'aq', val:d=>d.aqi, fmt:d=>'AQI '+d.aqi+' · PM2.5 '+d.pm+' µg/m³', col:d=>aqiCol(d.aqi), about:'US Air Quality Index from fine dust (PM2.5) and gases. Winter is the worst season in Dhaka and North India: brick kilns, traffic and cold still air trap smoke near the ground.', legend:AQI.map(a=>[a[2],a[1]])},
- flood:{name:'Rivers & flood', data:'fl', val:d=>d.q/d.peak*100, fmt:d=>Math.round(d.q).toLocaleString()+' m³/s · '+Math.round(d.q/d.peak*100)+'% of monsoon peak', col:d=>ramp([[0,'#cfe3f3'],[40,'#6aa8dc'],[75,'#f08a24'],[100,'#d62839']])(d.q/d.peak*100), about:'Water flowing in the big rivers (cubic metres per second), compared with a typical monsoon peak. When a station nears 100% the river is close to flood stage. Bangladesh sits where the Ganges, Brahmaputra and Meghna meet, so floods start upstream in India, Nepal and Bhutan.', grad:['#cfe3f3','#6aa8dc','#f08a24','#d62839'], ends:['low','flood level']},
- quake:{name:'Earthquakes', data:'eq', val:d=>d.mag, fmt:d=>'M'+d.mag.toFixed(1), col:d=>ramp([[2.5,'#f2c94c'],[5,'#f08a24'],[7,'#d62839'],[9,'#5a0010']])(d.mag), about:'Earthquakes of magnitude 2.5 and above in the past 7 days (USGS). Bangladesh sits near three plates: India, Eurasia and Burma. The Dauki fault in Sylhet and the Chittagong–Myanmar fold belt are the main danger zones.', grad:['#f2c94c','#f08a24','#d62839','#5a0010'], ends:['M2.5','M9']},
- sea:{name:'Sea level', special:true},
- enso:{name:'El Niño / La Niña', special:true},
- hazards:{name:'Disaster calendar', special:true},
- night:{name:'Night lights', special:true}
+ weather:{bn:'এখনকার আবহাওয়া', name:'Weather now', data:'wx', val:d=>d.t, fmt:d=>WXC(d.code)[0]+', '+Math.round(d.t)+'°C', col:d=>WXC(d.code)[1], about:'Current sky condition at each city, with temperature. Click a dot to see details.', legend:[['Clear','#f4b400'],['Cloudy','#9aa7b0'],['Fog / haze','#a58fd1'],['Rain','#1f6fb8'],['Thunderstorm','#6a1b9a']]},
+ rain:{bn:'বৃষ্টির পূর্বাভাস', name:'Rain forecast', data:'wx', val:d=>d.prob, fmt:d=>d.prob+'% chance · '+d.rain+' mm', col:d=>ramp([[0,'#e9eef2'],[30,'#9cc7ea'],[60,'#2f7fd0'],[100,'#0b2f7a']])(d.prob), about:'Chance of rain today and expected rain amount. In December Bangladesh is in its dry season, so most of the map stays pale. In the monsoon (June to September) it turns deep blue.', grad:['#e9eef2','#9cc7ea','#2f7fd0','#0b2f7a'], ends:['0%','100%']},
+ temp:{bn:'তাপমাত্রা', name:'Temperature', data:'wx', val:d=>d.t, fmt:d=>d.t+'°C', col:d=>ramp([[-10,'#3b4cc0'],[0,'#6fa8dc'],[12,'#7cc4a4'],[22,'#ffd166'],[30,'#f4845f'],[40,'#b5121b']])(d.t), about:'Air temperature 2 m above the ground, right now.', grad:['#3b4cc0','#6fa8dc','#7cc4a4','#ffd166','#f4845f','#b5121b'], ends:['−10°C','40°C']},
+ humid:{bn:'আর্দ্রতা', name:'Humidity', data:'wx', val:d=>d.h, fmt:d=>d.h+'%', col:d=>ramp([[20,'#f3e3b5'],[60,'#7cc4a4'],[100,'#0b5d8f']])(d.h), about:'Relative humidity: how full of water vapour the air is. Above about 80% the air feels sticky because sweat cannot dry.', grad:['#f3e3b5','#7cc4a4','#0b5d8f'], ends:['20%','100%']},
+ air:{bn:'বায়ুদূষণ', name:'Air pollution', data:'aq', val:d=>d.aqi, fmt:d=>'AQI '+d.aqi+' · PM2.5 '+d.pm+' µg/m³', col:d=>aqiCol(d.aqi), about:'US Air Quality Index from fine dust (PM2.5) and gases. Winter is the worst season in Dhaka and North India: brick kilns, traffic and cold still air trap smoke near the ground.', legend:AQI.map(a=>[a[2],a[1]])},
+ flood:{bn:'নদী ও বন্যা', name:'Rivers & flood', data:'fl', val:d=>d.q/d.peak*100, fmt:d=>Math.round(d.q).toLocaleString()+' m³/s · '+Math.round(d.q/d.peak*100)+'% of monsoon peak', col:d=>ramp([[0,'#cfe3f3'],[40,'#6aa8dc'],[75,'#f08a24'],[100,'#d62839']])(d.q/d.peak*100), about:'Water flowing in the big rivers (cubic metres per second), compared with a typical monsoon peak. When a station nears 100% the river is close to flood stage. Bangladesh sits where the Ganges, Brahmaputra and Meghna meet, so floods start upstream in India, Nepal and Bhutan.', grad:['#cfe3f3','#6aa8dc','#f08a24','#d62839'], ends:['low','flood level']},
+ quake:{bn:'ভূমিকম্প', name:'Earthquakes', data:'eq', val:d=>d.mag, fmt:d=>'M'+d.mag.toFixed(1), col:d=>ramp([[2.5,'#f2c94c'],[5,'#f08a24'],[7,'#d62839'],[9,'#5a0010']])(d.mag), about:'Earthquakes of magnitude 2.5 and above in the past 7 days (USGS). Bangladesh sits near three plates: India, Eurasia and Burma. The Dauki fault in Sylhet and the Chittagong–Myanmar fold belt are the main danger zones.', grad:['#f2c94c','#f08a24','#d62839','#5a0010'], ends:['M2.5','M9']},
+ sea:{bn:'সমুদ্রপৃষ্ঠ', name:'Sea level', special:true},
+ enso:{bn:'এল নিনো / লা নিনা', name:'El Niño / La Niña', special:true},
+ hazards:{bn:'দুর্যোগ ক্যালেন্ডার', name:'Disaster calendar', special:true},
+ night:{bn:'রাতের আলো', name:'Night lights', special:true}
 };
 
 // ---------- base map ----------
@@ -332,7 +351,7 @@ function thumb(kind){
   };
   return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">${T[kind] || T.flood}</svg>`;
 }
-const postCard = p => `<a class="post" href="#post-${p.id}"><div class="thumb">${thumb(p.fig)}<span class="play">▶ Video + article</span></div><span class="tag">${esc(p.subj)}</span><h3>${esc(p.title)}</h3><p>${esc(p.sum)}</p></a>`;
+const postCard = p => `<a class="post" href="#post-${p.id}"><div class="thumb">${p.yt ? `<img src="https://i.ytimg.com/vi/${p.yt}/hqdefault.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.remove()">` : ''}${thumb(p.fig)}<span class="play">▶ Video + article</span></div><span class="tag">${esc(T(p.subj, SUBJ_BN[p.subj]))}</span><h3>${esc(p.title)}</h3><p>${esc(p.sum)}</p></a>`;
 const srcBadge = live => live ? '<span class="src live"><i></i>Live data</span>' : '<span class="src sample"><i></i>Sample data: live feeds turn on when the site is hosted</span>';
 
 function pageHome(){
@@ -341,12 +360,12 @@ function pageHome(){
   view.innerHTML = `
   <section class="hero wrap band"><div class="inner">
     <div>
-      <h1>Bangladesh and the world, explained with maps</h1>
-      <p>Live weather, rivers, air and earthquakes, plus a written article for every GeoFact video. Made for students and schools.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="#maps">Open the maps</a><a class="btn alt" href="#learn">Read the articles</a></div>
+      <h1>${T('Bangladesh and the world, explained with maps', 'মানচিত্রে বাংলাদেশ ও পৃথিবী, সহজ করে বোঝা')}</h1>
+      <p>${T('Live weather, rivers, air and earthquakes, plus a written article for every GeoFact video. Made for students, schools and curious people everywhere.', 'লাইভ আবহাওয়া, নদী, বাতাস ও ভূমিকম্প, আর প্রতিটি GeoFact ভিডিওর লেখা প্রবন্ধ। শিক্ষার্থী, স্কুল ও কৌতূহলী সবার জন্য।')}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="#area/dhaka">${T('Check my area', 'আমার এলাকা দেখুন')}</a><a class="btn alt" href="#maps">${T('Open the maps', 'মানচিত্র খুলুন')}</a><a class="btn alt" href="#quiz">${T('Take the quiz', 'কুইজ খেলুন')}</a></div>
       <div class="stats">
-        <div class="stat"><b>${Math.round(dh.t)}°C</b><span>Dhaka now${D.wx.live ? '' : ' (sample)'}</span></div>
-        <div class="stat"><b style="color:${aqiCol(da.aqi)}">AQI ${da.aqi}</b><span>${aqiName(da.aqi)}</span></div>
+        <div class="stat"><b>${Math.round(dh.t)}°C</b><span>${T('Dhaka now', 'ঢাকা এখন')}${D.wx.live ? '' : ' (sample)'}</span></div>
+        <div class="stat"><b style="color:${aqiCol(da.aqi)}">AQI ${da.aqi}</b><span>${T(aqiName(da.aqi), AQI_BN[aqiName(da.aqi)])}</span></div>
         <div class="stat"><b>El Niño</b><span>strengthening (NOAA, Nov 2026)</span></div>
         <div class="stat"><b>${near === null ? '16' : near}</b><span>${near === null ? 'great quakes on our map' : 'quakes near Bangladesh this week'}</span></div>
       </div>
@@ -355,11 +374,12 @@ function pageHome(){
       <p class="small" style="color:#bfe0d0;margin-top:8px">Air quality across Bangladesh today. ${D.aq.live ? 'Live from Open-Meteo.' : 'Sample values; live once hosted.'}</p></div>
   </div></section>
   <section class="wrap band"><div class="inner">
-    <h2>Learn by subject</h2><p class="mute">Each subject has a map and articles from our videos.</p>
-    <div class="grid3" style="margin-top:18px">${SUBJECTS.map(s => `<a class="subj" href="#maps/${s[2]}"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="${s[3]}"/><path d="${s[4]}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" transform="translate(0 0) scale(.9) translate(2 2)"/></svg><h3>${s[0]}</h3><p>${s[1]}</p></a>`).join('')}</div>
+    <h2>${T('Learn by subject', 'বিষয় অনুযায়ী শিখুন')}</h2><p class="mute">${T('Each subject has a map and articles from our videos.', 'প্রতিটি বিষয়ে মানচিত্র ও আমাদের ভিডিওর প্রবন্ধ আছে।')}</p>
+    <div class="grid3" style="margin-top:18px">${SUBJECTS.map(s => `<a class="subj" href="#maps/${s[2]}"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="${s[3]}"/><path d="${s[4]}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" transform="translate(0 0) scale(.9) translate(2 2)"/></svg><h3>${T(s[0], SUBJ_BN[s[0]])}</h3><p>${s[1]}</p></a>`).join('')}</div>
   </div></section>
+  <section class="wrap band" style="padding-top:0"><div class="inner grid3">${factCards(3)}</div></section>
   <section class="wrap band" style="background:var(--soft)"><div class="inner">
-    <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><h2>Latest videos and articles</h2><a href="#learn">All articles</a></div>
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><h2>${T('Latest videos and articles', 'নতুন ভিডিও ও প্রবন্ধ')}</h2><a href="#learn">${T('All articles', 'সব প্রবন্ধ')}</a></div>
     <div class="posts" style="margin-top:18px">${POSTS.slice(0,3).map(postCard).join('')}</div>
   </div></section>
   <section class="wrap band"><div class="inner grid2">
@@ -375,8 +395,8 @@ function pageMaps(layer){
   if (layer && LAYERS[layer]) MAPSTATE.layer = layer;
   const L = LAYERS[MAPSTATE.layer];
   view.innerHTML = `<section class="wrap band"><div class="inner">
-    <h1>Maps</h1>
-    <div class="maptabs" role="tablist">${Object.entries(LAYERS).map(([k,v]) => `<button data-l="${k}" class="${k === MAPSTATE.layer ? 'on' : ''}">${v.name}</button>`).join('')}</div>
+    <h1>${T('Maps', 'মানচিত্র')}</h1>
+    <div class="maptabs" role="tablist">${Object.entries(LAYERS).map(([k,v]) => `<button data-l="${k}" class="${k === MAPSTATE.layer ? 'on' : ''}">${T(v.name, v.bn)}</button>`).join('')}</div>
     <div id="mapArea"></div>
   </div></section>`;
   view.querySelectorAll('.maptabs button').forEach(b => b.onclick = () => { location.hash = 'maps/' + b.dataset.l; });
@@ -392,7 +412,7 @@ function pageMaps(layer){
   const legend = L.legend ? `<div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px">${L.legend.map(([n,c]) => `<span style="display:inline-flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:50%;background:${c}"></i>${n}</span>`).join('')}</div>` : `<div class="legend" style="background:linear-gradient(90deg,${L.grad.join(',')})"></div><div><span>${L.ends[0]}</span><span>${L.ends[1]}</span></div>`;
   const title = MAPSTATE.layer === 'quake' ? (data.live ? `Top quakes this week, ${REGIONS[MAPSTATE.reg].label}` : 'Great historic earthquakes') : `Highest in ${REGIONS[MAPSTATE.reg].label}`;
   area.innerHTML = `<div class="mapshell">
-    <div><div class="seg" style="margin-bottom:10px">${regs.map(r => `<button data-r="${r}" class="${r === MAPSTATE.reg ? 'on' : ''}">${REGIONS[r].label}</button>`).join('')}</div>
+    <div><div class="seg" style="margin-bottom:10px">${regs.map(r => `<button data-r="${r}" class="${r === MAPSTATE.reg ? 'on' : ''}">${T(REGIONS[r].label, {b:'বাংলাদেশ',s:'দক্ষিণ এশিয়া',w:'বিশ্ব'}[r])}</button>`).join('')}</div>
       <div class="mapbox"><div class="fig" id="bigMap"><svg></svg><div class="tip" hidden></div></div></div></div>
     <div class="panel">
       <h2>${L.name}</h2>
@@ -413,7 +433,7 @@ function pageMaps(layer){
 const SPECIAL = {
  night(area){
   MAPSTATE.reg = MAPSTATE.reg || 's';
-  area.innerHTML = `<div class="mapshell"><div><div class="seg" style="margin-bottom:10px">${['b','s','w'].map(r => `<button data-r="${r}" class="${r === MAPSTATE.reg ? 'on' : ''}">${REGIONS[r].label}</button>`).join('')}</div>
+  area.innerHTML = `<div class="mapshell"><div><div class="seg" style="margin-bottom:10px">${['b','s','w'].map(r => `<button data-r="${r}" class="${r === MAPSTATE.reg ? 'on' : ''}">${T(REGIONS[r].label, {b:'বাংলাদেশ',s:'দক্ষিণ এশিয়া',w:'বিশ্ব'}[r])}</button>`).join('')}</div>
     <div class="mapbox night"><div class="fig night" id="bigMap"><svg></svg><div class="tip" hidden></div></div></div></div>
     <div class="panel"><h2>Earth at night</h2><p>Each glow is a city, sized by how many people live there. Real satellite photos show the same pattern: the Ganges plain and Dhaka are some of the brightest places in Asia.</p><p class="small mute">This view is drawn from city populations. The hosted site will add NASA's Black Marble satellite images.</p>
     <h3>Brightest cities here</h3><div class="rows">${CITIES.filter(c => inBox(MAPSTATE.reg, c)).sort((a,b) => b.pop - a.pop).slice(0,8).map(c => `<span>${esc(c.name)}</span><div class="bar" style="width:${c.pop/37*100}%;background:#ffb703"></div><span class="v">${c.pop} M</span>`).join('')}</div></div></div>`;
@@ -468,23 +488,23 @@ function pageLearn(){
   let f = 'All';
   const draw = () => {
     const list = POSTS.filter(p => f === 'All' || p.subj === f);
-    view.innerHTML = `<section class="wrap band"><div class="inner"><h1>Learn</h1><p class="mute">Written articles from every GeoFact video, sorted by subject.</p>
-    <div class="maptabs">${['All', ...SUBJECTS.map(s => s[0])].map(s => `<button data-s="${esc(s)}" class="${s === f ? 'on' : ''}">${esc(s)}</button>`).join('')}</div>
+    view.innerHTML = `<section class="wrap band"><div class="inner"><h1>${T('Learn', 'শিখুন')}</h1><p class="mute">${T('Written articles from GeoFact videos, sorted by subject.', 'GeoFact ভিডিওর লেখা প্রবন্ধ, বিষয় অনুযায়ী সাজানো।')}</p>
+    <div class="maptabs">${['All', ...SUBJECTS.map(s => s[0])].map(s => `<button data-s="${esc(s)}" class="${s === f ? 'on' : ''}">${esc(T(s, SUBJ_BN[s]))}</button>`).join('')}</div>
     <div class="posts">${list.map(postCard).join('')}</div>
-    <p class="small mute" style="margin-top:20px">These six articles are sample content to show the layout. Your real video scripts go here.</p></div></section>`;
+    </div></section>`;
     view.querySelectorAll('.maptabs button').forEach(b => b.onclick = () => { f = b.dataset.s; draw(); });
   };
   draw();
 }
 function pagePost(id){
   const p = POSTS.find(x => x.id === id); if (!p) return pageLearn();
-  const lay = {flood:'flood', enso:'enso', quake:'quake', air:'air', night:'night', sea:'sea'}[p.fig];
+  const lay = LAYERS[p.fig] ? p.fig : 'weather';
   view.innerHTML = `<article class="wrap band"><div class="article">
     <a href="#learn">← All articles</a><p><span class="tag">${esc(p.subj)}</span> <span class="mute small">${p.mins} min read</span></p>
     <h1>${esc(p.title)}</h1>
-    <div class="video">${thumb(p.fig).replace('<svg','<svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.35"')}<div style="position:relative"><div class="pb"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="#fff"/></svg></div>GeoFact video plays here<br><span class="small">Paste the YouTube link when publishing an article</span></div></div>
+    ${p.yt ? `<div class="video"><a href="https://www.youtube.com/watch?v=${p.yt}" style="color:#cfe8dc;position:relative">▶ ${T('Watch on YouTube', 'YouTube-এ দেখুন')}</a><iframe class="ytframe" src="https://www.youtube-nocookie.com/embed/${p.yt}" title="${esc(p.title)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : `<div class="video">${thumb(p.fig).replace('<svg','<svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.35"')}<div style="position:relative"><div class="pb"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="#fff"/></svg></div>${T('Video coming soon', 'ভিডিও শিগগিরই আসছে')}</div></div>`}
     ${p.body.map(t => `<p>${esc(t)}</p>`).join('')}
-    <div style="margin-top:24px" class="card"><h3>See it on the map</h3><p>Open the live ${esc(LAYERS[lay].name)} map for this topic.</p><a class="btn" href="#maps/${lay}">Open map</a></div>
+    <div style="margin-top:24px" class="card"><h3>${T('See it on the map', 'মানচিত্রে দেখুন')}</h3><p>${T('Open the live map for this topic', 'এই বিষয়ের লাইভ মানচিত্র খুলুন')}: ${esc(T(LAYERS[lay].name, LAYERS[lay].bn))}</p><a class="btn" href="#maps/${lay}">${T('Open map', 'মানচিত্র খুলুন')}</a></div>
   </div></article>`;
 }
 
@@ -502,7 +522,7 @@ function pageAlerts(){
   const al = schoolAlerts();
   const ACT = [['Cyclone','Follow BMD signal numbers. At signal 7 or higher, close coastal schools and open buildings used as cyclone shelters.'],['Flood','Move books and records to upper floors. Plan safe routes; never let children cross flooded roads.'],['Earthquake','Drill "drop, cover, hold on" each term. Keep exits and stairs clear. After shaking, go to an open field.'],['Heat wave','Move classes earlier, give water breaks, cancel outdoor sports above 38°C.'],['Lightning','When thunder is heard, bring everyone indoors. Stay away from open fields, trees and water.'],['Bad air','Keep windows closed on smog days, move PE indoors, masks for sensitive students.']];
   view.innerHTML = `<section class="wrap band"><div class="inner">
-   <h1>Disaster alerts for schools</h1><p class="mute" style="max-width:44em">GeoFact turns weather, river, air and earthquake data into simple alerts for schools, colleges and madrasas, with what to do.</p>
+   <h1>${T('Disaster alerts for schools', 'স্কুলের জন্য দুর্যোগ সতর্কতা')}</h1><p class="mute" style="max-width:44em">GeoFact turns weather, river, air and earthquake data into simple alerts for schools, colleges and madrasas, with what to do.</p>
    <div class="grid2" style="margin-top:20px">
     <div class="panel"><h2>Today in Bangladesh</h2>${srcBadge(D.wx.live && D.aq.live)}
      ${al.length ? al.map(a => `<div class="alert"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l10 19H2z" fill="var(--red)"/><path d="M12 9v5M12 17v1" stroke="#fff" stroke-width="2.2"/></svg><div><b>${esc(a[0])}</b><br>${esc(a[1])}</div></div>`).join('') : '<div class="alert ok"><span>✓</span><div><b>No active alerts</b><br>Nothing above the alert limits right now.</div></div>'}
@@ -526,7 +546,7 @@ function pageAlerts(){
 let CHAT = [];
 async function pageAsk(){
   view.innerHTML = `<section class="wrap band"><div class="inner grid2" style="grid-template-columns:minmax(0,4fr) minmax(0,7fr)">
-   <div><h1>Ask GeoFact AI</h1><p>Ask about maps, weather, rivers, earthquakes, space or any country. Write in Bangla or English.</p>
+   <div><h1>${T('Ask GeoFact AI', 'GeoFact AI-কে জিজ্ঞাসা করুন')}</h1><p>Ask about maps, weather, rivers, earthquakes, space or any country. Write in Bangla or English.</p>
     <div class="chips" id="chips">${['Why is Sylhet so rainy?','How does a cyclone form?','বাংলাদেশে বন্যা কেন হয়?','What is El Niño, simply?','Which is the longest river in Asia?'].map(q => `<button>${esc(q)}</button>`).join('')}</div></div>
    <div class="chat"><div class="msgs" id="msgs"></div><form class="chatform" id="cf"><input id="q" placeholder="Type your question…" autocomplete="off"><button class="btn">Ask</button></form></div>
   </div></section>`;
@@ -553,15 +573,172 @@ function pagePremium(){
    <div class="grid3" style="margin-top:20px">${T.map(t => `<div class="card price ${t[3] ? 'feat' : ''}"><h3>${t[0]}</h3><div class="amt">${t[1]}</div><ul>${t[2].map(x => `<li>${x}</li>`).join('')}</ul><button class="btn ${t[3] ? '' : 'alt'}" disabled style="opacity:.8">Coming soon</button></div>`).join('')}</div></div></section>`;
 }
 
+// ---------- v2: language, my area, videos, quiz, facts ----------
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const BN_CITY = {'Dhaka':'ঢাকা','Chattogram':'চট্টগ্রাম','Khulna':'খুলনা','Rajshahi':'রাজশাহী','Sylhet':'সিলেট','Barishal':'বরিশাল','Rangpur':'রংপুর','Mymensingh':'ময়মনসিংহ',"Cox's Bazar":'কক্সবাজার','Cumilla':'কুমিল্লা','Bogura':'বগুড়া','Jashore':'যশোর','Dinajpur':'দিনাজপুর','Patuakhali':'পটুয়াখালী','Bhola':'ভোলা','Satkhira':'সাতক্ষীরা','Noakhali':'নোয়াখালী','Sreemangal':'শ্রীমঙ্গল','Rangamati':'রাঙামাটি','Tangail':'টাঙ্গাইল','Kushtia':'কুষ্টিয়া','Faridpur':'ফরিদপুর','Kurigram':'কুড়িগ্রাম','Teknaf':'টেকনাফ','Kolkata':'কলকাতা'};
+const SUBJ_BN = {'All':'সব','Weather & climate':'আবহাওয়া ও জলবায়ু','Rivers & floods':'নদী ও বন্যা','Earthquakes & plates':'ভূমিকম্প ও প্লেট','Oceans & sea level':'সমুদ্র ও সমুদ্রপৃষ্ঠ','Air & health':'বাতাস ও স্বাস্থ্য','Space & night Earth':'মহাকাশ ও রাতের পৃথিবী'};
+const cityName = n => T(n, BN_CITY[n] || n);
+const AQI_BN = {'Good':'ভালো','Moderate':'মাঝারি','Unhealthy for sensitive groups':'সংবেদনশীলদের জন্য অস্বাস্থ্যকর','Unhealthy':'অস্বাস্থ্যকর','Very unhealthy':'খুবই অস্বাস্থ্যকর','Hazardous':'বিপজ্জনক'};
+const WX_BN = {'Clear':'পরিষ্কার আকাশ','Cloudy':'মেঘলা','Fog / haze':'কুয়াশা / ধোঁয়াশা','Rain':'বৃষ্টি','Snow':'তুষার','Thunderstorm':'বজ্রঝড়'};
+const DAYS = {en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], bn:['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি']};
+const MONTHS_BN = 'জানু ফেব্রু মার্চ এপ্রিল মে জুন জুলাই আগস্ট সেপ্টে অক্টো নভে ডিসে'.split(' ');
+const HZ_BN = {'Cyclone':'ঘূর্ণিঝড়','River flood':'নদীর বন্যা','Flash flood (haor)':'আকস্মিক বন্যা (হাওর)','Heat wave':'তাপপ্রবাহ','Cold wave':'শৈত্যপ্রবাহ','Lightning':'বজ্রপাত','Landslide (hills)':'ভূমিধস (পাহাড়)','Bad air (smog)':'বায়ুদূষণ (ধোঁয়াশা)'};
+const km = (a, b) => Math.round(d3.geoDistance([a.lon, a.lat], [b.lon, b.lat]) * 6371);
+
+async function forecast(c){
+  try {
+    const j = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset&timezone=auto&forecast_days=7`);
+    const d = j.daily; return {live:true, days: d.time.map((t,i) => ({date:t, code:d.weather_code[i], hi:d.temperature_2m_max[i], lo:d.temperature_2m_min[i], prob:d.precipitation_probability_max[i] ?? 0, uv:d.uv_index_max[i], rise:d.sunrise[i].slice(11), set:d.sunset[i].slice(11)}))};
+  } catch(e){
+    const r = seed(c.name + 'f'), base = D.wx.list.find(x => x.name === c.name)?.t ?? 22, now = new Date();
+    return {live:false, days: Array.from({length:7}, (_, i) => { const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i); const hi = Math.round((base + 3 + (r()-.5)*3)*10)/10;
+      return {date:`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`, code: r() < .6 ? 0 : r() < .7 ? 2 : 45, hi, lo: Math.round((hi - 8 - r()*3)*10)/10, prob: Math.round(r()*15), uv: Math.round(4 + r()*3), rise:'06:30', set:'17:12'}; })};
+  }
+}
+function advice(w, a, f){
+  const out = [];
+  if (a && a.aqi > 150) out.push(['😷', T('Wear a mask outside. Keep children and older people indoors when you can.', 'বাইরে মাস্ক পরুন। সম্ভব হলে শিশু ও বয়স্কদের ঘরে রাখুন।')]);
+  else if (a && a.aqi > 100) out.push(['😷', T('Air is poor for people with asthma or heart problems. Limit long outdoor exercise.', 'হাঁপানি বা হৃদরোগ থাকলে বাইরে দীর্ঘ ব্যায়াম কম করুন।')]);
+  if (f.days[0].prob >= 50) out.push(['☂️', T('Carry an umbrella: rain is likely today.', 'ছাতা নিন: আজ বৃষ্টির সম্ভাবনা আছে।')]);
+  if (f.days[0].hi >= 35) out.push(['💧', T('Very hot: drink water often and avoid the midday sun.', 'খুব গরম: বারবার পানি পান করুন, দুপুরের রোদ এড়িয়ে চলুন।')]);
+  if (f.days[0].lo <= 12) out.push(['🧣', T('Cold morning: wear warm clothes, especially for children.', 'ঠান্ডা সকাল: গরম কাপড় পরুন, বিশেষ করে শিশুদের।')]);
+  if (w && WXC(w.code)[0] === 'Fog / haze') out.push(['🚗', T('Fog: drive and cross roads slowly; ferries may be delayed.', 'কুয়াশা: ধীরে গাড়ি চালান ও রাস্তা পার হোন; ফেরি দেরি হতে পারে।')]);
+  if (f.days[0].uv >= 8) out.push(['🧢', T('Strong sun (high UV): wear a cap and stay in shade at noon.', 'রোদ প্রখর (UV বেশি): টুপি পরুন, দুপুরে ছায়ায় থাকুন।')]);
+  if (!out.length) out.push(['👍', T('A comfortable day. Good for outdoor study and sports.', 'আরামদায়ক দিন। বাইরে পড়াশোনা ও খেলাধুলার জন্য ভালো।')]);
+  return out;
+}
+
+async function pageArea(key){
+  const opts = CITIES.filter(c => c.reg !== 'w');
+  const c = opts.find(x => slug(x.name) === key) || opts[0];
+  const w = D.wx.list.find(x => x.name === c.name), a = D.aq.list.find(x => x.name === c.name);
+  view.innerHTML = `<section class="wrap band" style="background:var(--soft)"><div class="inner">
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end">
+      <div><h1>${T('My area', 'আমার এলাকা')}: ${esc(cityName(c.name))}</h1><p class="mute">${T('Weather, air, rivers and risks for your district, in one place.', 'আপনার জেলার আবহাওয়া, বাতাস, নদী ও ঝুঁকি, এক জায়গায়।')}</p></div>
+      <div style="min-width:220px"><label for="areaSel">${T('Choose a place', 'জায়গা বেছে নিন')}</label><select id="areaSel">
+        <optgroup label="${T('Bangladesh', 'বাংলাদেশ')}">${opts.filter(x => x.reg === 'b').map(x => `<option value="${slug(x.name)}" ${x === c ? 'selected' : ''}>${esc(cityName(x.name))}</option>`).join('')}</optgroup>
+        <optgroup label="${T('South Asia', 'দক্ষিণ এশিয়া')}">${opts.filter(x => x.reg === 's').map(x => `<option value="${slug(x.name)}" ${x === c ? 'selected' : ''}>${esc(cityName(x.name))}</option>`).join('')}</optgroup></select></div>
+    </div>
+    <div id="areaBody" style="margin-top:20px"><p>${T('Loading forecast…', 'পূর্বাভাস আসছে…')}</p></div>
+  </div></section>`;
+  $('#areaSel').onchange = e => { location.hash = 'area/' + e.target.value; };
+  const f = await forecast(c);
+  if (!$('#areaBody')) return;
+  const t0 = f.days[0], cond = WXC(w ? w.code : t0.code);
+  const riv = c.reg === 'b' ? RIVERS.map(s => ({...s, d: km(c, s), live: D.fl.list.find(x => x.name === s.name)})).sort((x, y) => x.d - y.d)[0] : null;
+  const qk = D.eq.live ? D.eq.list.map(q => ({...q, d: km(c, q)})).filter(q => q.d < 1000).sort((x, y) => y.mag - x.mag)[0] : null;
+  const mo = new Date().getMonth(), hz = HZ.filter(h => h[2][mo] > 0);
+  const lo = Math.min(...f.days.map(d => d.lo)), hi = Math.max(...f.days.map(d => d.hi)), span = Math.max(1, hi - lo);
+  $('#areaBody').innerHTML = `
+   <div class="grid2" style="grid-template-columns:minmax(0,5fr) minmax(0,7fr)">
+    <div class="card" style="background:var(--deep);color:#fff;border:0">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">${srcBadge(f.live && D.wx.live)}</div>
+      <div style="display:flex;align-items:center;gap:18px;margin-top:14px">
+        <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="30" fill="${cond[1]}"/>${cond[0] === 'Clear' ? '' : '<ellipse cx="50" cy="52" rx="28" ry="16" fill="#e8eef2"/><ellipse cx="34" cy="48" rx="18" ry="14" fill="#fff"/>'}</svg>
+        <div><b style="font:800 64px/1 Archivo,sans-serif">${Math.round(w ? w.t : t0.hi)}°</b><div style="color:#cfe8dc">${T(cond[0], WX_BN[cond[0]])} · ${T('humidity', 'আর্দ্রতা')} ${w ? w.h : '–'}%</div></div>
+      </div>
+      <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="stat"><b style="color:${a ? aqiCol(a.aqi) : '#fff'}">${a ? a.aqi : '–'}</b><span>AQI · ${a ? T(aqiName(a.aqi), AQI_BN[aqiName(a.aqi)]) : ''}</span></div>
+        <div class="stat"><b>${t0.prob}%</b><span>${T('chance of rain today', 'আজ বৃষ্টির সম্ভাবনা')}</span></div>
+        <div class="stat"><b>${t0.rise}</b><span>${T('sunrise', 'সূর্যোদয়')}</span></div>
+        <div class="stat"><b>${t0.set}</b><span>${T('sunset', 'সূর্যাস্ত')}</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>${T('Today\'s advice', 'আজকের পরামর্শ')}</h2>
+      ${advice(w, a, f).map(([i, txt]) => `<div class="alert ok"><span style="font-size:22px">${i}</span><div>${esc(txt)}</div></div>`).join('')}
+    </div>
+   </div>
+   <h2 style="margin-top:28px">${T('Next 7 days', 'আগামী ৭ দিন')}</h2>
+   <div class="week">${f.days.map((d, i) => { const dt = new Date(d.date + 'T12:00'), cc = WXC(d.code);
+     return `<div class="day"><b>${i === 0 ? T('Today', 'আজ') : DAYS[LANG][dt.getDay()]}</b><i style="background:${cc[1]}" title="${esc(cc[0])}"></i>
+      <div class="rng"><span style="bottom:${(d.lo - lo)/span*100}%;height:${Math.max(6,(d.hi - d.lo)/span*100)}%"></span></div>
+      <span class="v">${Math.round(d.hi)}° / ${Math.round(d.lo)}°</span><span class="small" style="color:var(--river)">☂ ${d.prob}%</span></div>`; }).join('')}</div>
+   <div class="grid3" style="margin-top:28px">
+    <div class="card"><h3>${T('Nearest river station', 'কাছের নদী স্টেশন')}</h3>${riv ? `<p><b>${esc(riv.river)}</b> ${T('at', '—')} ${esc(riv.name)} (${riv.d} km)</p><p>${riv.live ? Math.round(riv.live.q).toLocaleString() + ' m³/s · ' + Math.round(riv.live.q/riv.peak*100) + '% ' + T('of monsoon peak', 'বর্ষার সর্বোচ্চের') : ''}</p><a href="#maps/flood">${T('River map', 'নদীর মানচিত্র')} →</a>` : `<p class="mute">${T('River stations cover Bangladesh only.', 'নদী স্টেশন শুধু বাংলাদেশে।')}</p>`}</div>
+    <div class="card"><h3>${T('Earthquakes nearby', 'কাছের ভূমিকম্প')}</h3>${D.eq.live ? (qk ? `<p><b>M${qk.mag.toFixed(1)}</b> · ${qk.d} km ${T('away', 'দূরে')}</p><p class="small mute">${esc(qk.place)}</p>` : `<p>${T('No quakes above M2.5 within 1,000 km this week.', 'এই সপ্তাহে ১,০০০ কিমির মধ্যে M2.5-এর বেশি ভূমিকম্প নেই।')}</p>`) : `<p class="mute">${T('Live quake data loads on the hosted site.', 'লাইভ ভূমিকম্পের তথ্য হোস্ট করা সাইটে আসে।')}</p>`}<a href="#maps/quake">${T('Quake map', 'ভূমিকম্প মানচিত্র')} →</a></div>
+    <div class="card"><h3>${T('Risks this month', 'এই মাসের ঝুঁকি')}</h3>${c.reg === 'b' ? `<p>${hz.map(h => `<span class="tag" style="margin:2px">${esc(T(h[0], HZ_BN[h[0]]))}</span>`).join(' ') || T('No major seasonal hazard.', 'বড় কোনো মৌসুমি ঝুঁকি নেই।')}</p>` : `<p class="mute">${T('Seasonal calendar is for Bangladesh.', 'মৌসুমি ক্যালেন্ডার বাংলাদেশের জন্য।')}</p>`}<a href="#alerts">${T('School safety', 'স্কুলের নিরাপত্তা')} →</a></div>
+   </div>`;
+}
+
+// facts: en, bn
+const FACTS = [
+ ['Bangladesh is the world\'s largest river delta, built by the Ganges, Brahmaputra and Meghna.', 'বাংলাদেশ পৃথিবীর সবচেয়ে বড় নদী ব-দ্বীপ, গঙ্গা, ব্রহ্মপুত্র ও মেঘনা মিলে তৈরি।'],
+ ['Mawsynram in Meghalaya, just north of Sylhet, gets about 11,800 mm of rain a year, one of the wettest places on Earth.', 'সিলেটের ঠিক উত্তরে মেঘালয়ের মৌসিনরামে বছরে প্রায় ১১,৮০০ মিমি বৃষ্টি হয়, পৃথিবীর সবচেয়ে ভেজা জায়গাগুলোর একটি।'],
+ ['The Sundarbans is the largest mangrove forest in the world, shared by Bangladesh and India.', 'সুন্দরবন পৃথিবীর সবচেয়ে বড় ম্যানগ্রোভ বন, বাংলাদেশ ও ভারতের মধ্যে ভাগ করা।'],
+ ['Cox\'s Bazar has one of the longest natural sea beaches in the world, about 120 km.', 'কক্সবাজারে পৃথিবীর দীর্ঘতম প্রাকৃতিক সমুদ্রসৈকতগুলোর একটি, প্রায় ১২০ কিমি।'],
+ ['The 1970 Bhola cyclone is one of the deadliest natural disasters ever recorded.', '১৯৭০ সালের ভোলা ঘূর্ণিঝড় ইতিহাসের সবচেয়ে প্রাণঘাতী প্রাকৃতিক দুর্যোগগুলোর একটি।'],
+ ['Bangladesh\'s highest point is in the Chittagong Hill Tracts, just over 1,000 m above sea level.', 'বাংলাদেশের সর্বোচ্চ বিন্দু পার্বত্য চট্টগ্রামে, সমুদ্রপৃষ্ঠ থেকে ১,০০০ মিটারের একটু বেশি।'],
+ ['Cyclone shelters and early warnings have cut cyclone deaths in Bangladesh by more than 100 times since 1970.', 'আশ্রয়কেন্দ্র ও আগাম সতর্কতার কারণে ১৯৭০ সালের পর বাংলাদেশে ঘূর্ণিঝড়ে মৃত্যু ১০০ গুণেরও বেশি কমেছে।'],
+ ['The Himalaya is still rising by a few millimetres a year as India pushes into Asia.', 'ভারত এশিয়ার দিকে ঠেলে যাওয়ায় হিমালয় এখনো বছরে কয়েক মিলিমিটার করে উঁচু হচ্ছে।']
+];
+const factCards = n => { const start = new Date().getDate() % FACTS.length; return Array.from({length:n}, (_, i) => FACTS[(start + i) % FACTS.length]).map(f => `<div class="card fact"><b>${T('Did you know?', 'জানেন কি?')}</b><p>${esc(T(f[0], f[1]))}</p></div>`).join(''); };
+
+// quiz: question en, bn, options en, options bn, answer index, explanation en, bn
+const QUIZ = [
+ ['Which river is called Jamuna in Bangladesh?', 'বাংলাদেশে কোন নদীকে যমুনা বলা হয়?', ['Ganges','Brahmaputra','Meghna','Teesta'], ['গঙ্গা','ব্রহ্মপুত্র','মেঘনা','তিস্তা'], 1, 'The Brahmaputra\'s main channel becomes the Jamuna after it enters Bangladesh.', 'ব্রহ্মপুত্রের মূল ধারা বাংলাদেশে ঢুকে যমুনা নাম নেয়।'],
+ ['Which month usually has the heaviest rain in Dhaka?', 'ঢাকায় সাধারণত কোন মাসে সবচেয়ে বেশি বৃষ্টি হয়?', ['January','April','July','November'], ['জানুয়ারি','এপ্রিল','জুলাই','নভেম্বর'], 2, 'The monsoon peaks from June to August.', 'বর্ষা জুন থেকে আগস্টে সবচেয়ে প্রবল।'],
+ ['What does AQI measure?', 'AQI কী মাপে?', ['Rain','Air pollution','Earthquake size','Sea level'], ['বৃষ্টি','বায়ুদূষণ','ভূমিকম্পের মাত্রা','সমুদ্রপৃষ্ঠ'], 1, 'The Air Quality Index turns pollution levels into one number from 0 to 500.', 'এয়ার কোয়ালিটি ইনডেক্স দূষণকে ০ থেকে ৫০০ পর্যন্ত একটি সংখ্যায় দেখায়।'],
+ ['Which plate is pushing north into Asia and raising the Himalaya?', 'কোন প্লেট উত্তরে এশিয়ার দিকে ঠেলে হিমালয়কে উঁচু করছে?', ['Pacific','African','Indian','Antarctic'], ['প্রশান্ত','আফ্রিকান','ভারতীয়','অ্যান্টার্কটিক'], 2, 'The Indian plate moves north about 4 to 5 cm a year.', 'ভারতীয় প্লেট বছরে প্রায় ৪-৫ সেমি উত্তরে সরে।'],
+ ['In an El Niño year, the warm Pacific water moves…', 'এল নিনো বছরে প্রশান্ত মহাসাগরের উষ্ণ পানি সরে যায়…', ['West, toward Asia','East, toward South America','North, toward Alaska','It disappears'], ['পশ্চিমে, এশিয়ার দিকে','পূর্বে, দক্ষিণ আমেরিকার দিকে','উত্তরে, আলাস্কার দিকে','হারিয়ে যায়'], 1, 'Weaker trade winds let warm water drift east, and rain follows it.', 'বাণিজ্য বায়ু দুর্বল হলে উষ্ণ পানি পূর্বে সরে, বৃষ্টিও সেদিকে যায়।'],
+ ['What should you do first when an earthquake starts indoors?', 'ঘরের ভেতর ভূমিকম্প শুরু হলে প্রথমে কী করবেন?', ['Run down the stairs','Drop, cover and hold on','Stand near a window','Use the lift'], ['সিঁড়ি দিয়ে দৌড়ানো','বসে পড়ুন, মাথা ঢাকুন, ধরে থাকুন','জানালার পাশে দাঁড়ানো','লিফট ব্যবহার'], 1, 'Most injuries come from falling objects. Get under a strong table.', 'বেশিরভাগ আঘাত আসে পড়ে যাওয়া জিনিস থেকে। শক্ত টেবিলের নিচে যান।'],
+ ['Which is the largest mangrove forest in the world?', 'পৃথিবীর সবচেয়ে বড় ম্যানগ্রোভ বন কোনটি?', ['Amazon','Sundarbans','Congo','Borneo'], ['আমাজন','সুন্দরবন','কঙ্গো','বোর্নিও'], 1, 'The Sundarbans covers about 10,000 km² across Bangladesh and India.', 'সুন্দরবন বাংলাদেশ ও ভারত মিলে প্রায় ১০,০০০ বর্গকিমি।'],
+ ['What does cyclone signal number 10 mean in Bangladesh?', 'বাংলাদেশে ১০ নম্বর মহাবিপদ সংকেত মানে কী?', ['Light rain','Port is safe','Great danger, very strong storm will hit','Storm is over'], ['হালকা বৃষ্টি','বন্দর নিরাপদ','মহাবিপদ, খুব শক্তিশালী ঝড় আঘাত হানবে','ঝড় শেষ'], 2, 'Signals 8 to 10 are "great danger". Go to a cyclone shelter.', '৮ থেকে ১০ নম্বর সংকেত মহাবিপদ। আশ্রয়কেন্দ্রে যান।'],
+ ['Why is the night sky over the Ganges plain so bright from space?', 'মহাকাশ থেকে গঙ্গা সমভূমি রাতে এত উজ্জ্বল কেন?', ['Volcanoes','Forest fires only','Very many people and cities live there','The Moon reflects there'], ['আগ্নেয়গিরি','শুধু দাবানল','সেখানে অনেক মানুষ ও শহর','চাঁদ সেখানে প্রতিফলিত হয়'], 2, 'It is one of the most crowded regions on Earth.', 'এটি পৃথিবীর সবচেয়ে ঘনবসতিপূর্ণ অঞ্চলগুলোর একটি।'],
+ ['Which line passes through Bangladesh?', 'কোন রেখা বাংলাদেশের উপর দিয়ে গেছে?', ['Equator','Tropic of Cancer','Tropic of Capricorn','Arctic Circle'], ['বিষুবরেখা','কর্কটক্রান্তি রেখা','মকরক্রান্তি রেখা','সুমেরু বৃত্ত'], 1, 'The Tropic of Cancer (23.4°N) crosses the middle of Bangladesh, through Jhenaidah, Faridpur and Cumilla districts.', 'কর্কটক্রান্তি রেখা (২৩.৪° উত্তর) বাংলাদেশের মাঝখান দিয়ে গেছে।'],
+ ['What makes Dhaka\'s winter air so polluted?', 'ঢাকার শীতের বাতাস এত দূষিত কেন?', ['Sea salt','Brick kilns, traffic and still cold air','Snow','Too much rain'], ['সমুদ্রের লবণ','ইটভাটা, যানবাহন ও স্থির ঠান্ডা বাতাস','তুষার','অতিরিক্ত বৃষ্টি'], 1, 'Cold, still air traps smoke near the ground (an inversion).', 'ঠান্ডা স্থির বাতাস ধোঁয়াকে মাটির কাছে আটকে রাখে।'],
+ ['About how much has world sea level risen since 1993?', '১৯৯৩ সাল থেকে পৃথিবীর সমুদ্রপৃষ্ঠ প্রায় কতটা বেড়েছে?', ['1 mm','1 cm','About 10 cm','1 metre'], ['১ মিমি','১ সেমি','প্রায় ১০ সেমি','১ মিটার'], 2, 'Satellites show about 10 to 11 cm, and the rise is speeding up.', 'স্যাটেলাইট অনুযায়ী প্রায় ১০-১১ সেমি, আর বৃদ্ধির হার বাড়ছে।']
+];
+function pageQuiz(){
+  const pick = [...QUIZ].sort(() => Math.random() - .5).slice(0, 5); let i = 0, score = 0;
+  const show = () => {
+    if (i >= pick.length) {
+      view.innerHTML = `<section class="wrap band"><div class="inner article" style="text-align:center"><h1>${T('Your score', 'আপনার স্কোর')}: ${score} / ${pick.length}</h1><p>${score === pick.length ? T('Perfect! You are a geography star.', 'চমৎকার! আপনি ভূগোলের তারকা।') : score >= 3 ? T('Well done! Try again for a full score.', 'ভালো হয়েছে! পূর্ণ নম্বরের জন্য আবার চেষ্টা করুন।') : T('Keep learning. Every map makes you smarter.', 'শিখতে থাকুন। প্রতিটি মানচিত্র আপনাকে আরও জ্ঞানী করে।')}</p><button class="btn" id="again">${T('Play again', 'আবার খেলুন')}</button></div></section>`;
+      return $('#again').onclick = pageQuiz;
+    }
+    const q = pick[i];
+    view.innerHTML = `<section class="wrap band"><div class="inner article">
+      <p class="mute">${T('Question', 'প্রশ্ন')} ${i + 1} / ${pick.length} · ${T('Score', 'স্কোর')} ${score}</p>
+      <div class="legend" style="background:var(--line);margin-bottom:18px"><div style="width:${i / pick.length * 100}%;background:var(--green)"></div></div>
+      <h2>${esc(T(q[0], q[1]))}</h2>
+      <div class="opts">${(LANG === 'bn' ? q[3] : q[2]).map((o, k) => `<button data-k="${k}">${esc(o)}</button>`).join('')}</div>
+      <div id="qx" hidden class="card" style="margin-top:14px"></div>
+      <div style="margin-top:14px"><button class="btn" id="nextq" hidden>${i + 1 < pick.length ? T('Next question', 'পরের প্রশ্ন') : T('See score', 'স্কোর দেখুন')}</button></div>
+    </div></section>`;
+    view.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k; if (k === q[4]) score++;
+      view.querySelectorAll('.opts button').forEach(x => { x.disabled = true; if (+x.dataset.k === q[4]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+      const qx = $('#qx'); qx.hidden = false; qx.innerHTML = `<b>${k === q[4] ? T('Correct!', 'সঠিক!') : T('Not quite.', 'ঠিক হয়নি।')}</b> ${esc(T(q[5], q[6]))}`;
+      $('#nextq').hidden = false;
+    });
+    $('#nextq').onclick = () => { i++; show(); };
+  };
+  show();
+}
+
+// videos: loaded from videos.json so new videos can be added without touching code
+const ytId = u => { const m = String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; };
+const DEFAULT_VIDEOS = [];
+async function loadVideos(){
+  let list = DEFAULT_VIDEOS;
+  try { const r = await fetch('videos.json', {cache:'no-cache'}); if (r.ok) list = await r.json(); } catch(e){}
+  list.slice().reverse().forEach(v => { const id = ytId(v.youtube); if (!id || !v.title) return;
+    POSTS.unshift({id:'v-' + id, yt:id, title:v.title, subj:v.subject || 'Weather & climate', mins:v.minutes || 5, fig:v.map || 'flood', sum:v.summary || '', body:Array.isArray(v.article) ? v.article : [], date:v.date || ''}); });
+}
+
 // ---------- router ----------
 function route(){
   const h = (location.hash || '#home').slice(1); const [p, a] = h.split('/');
-  document.querySelectorAll('#nav a').forEach(x => x.classList.toggle('on', x.getAttribute('href') === '#' + (p.startsWith('post-') ? 'learn' : p)));
-  if (p === 'maps') pageMaps(a); else if (p === 'learn') pageLearn(); else if (p.startsWith('post-')) pagePost(p.slice(5));
+  const cur = p.startsWith('post-') ? 'learn' : p;
+  $('#nav').innerHTML = NAV.map(n => `<a href="#${n[0] === 'area' ? 'area/dhaka' : n[0]}" class="${n[0] === cur ? 'on' : ''}">${T(n[1], n[2])}</a>`).join('');
+  $('#langBtn').textContent = LANG === 'bn' ? 'English' : 'বাংলা';
+  document.documentElement.lang = LANG;
+  if (p === 'maps') pageMaps(a); else if (p === 'area') pageArea(a); else if (p === 'quiz') pageQuiz(); else if (p === 'learn') pageLearn(); else if (p.startsWith('post-')) pagePost(p.slice(5));
   else if (p === 'alerts') pageAlerts(); else if (p === 'ask') pageAsk(); else if (p === 'premium') pagePremium(); else pageHome();
   if (!a) window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', route);
-Promise.all([loadWorld(), loadWx(), loadAq(), loadFl(), loadEq()]).then(route);
+$('#langBtn').onclick = () => { LANG = LANG === 'bn' ? 'en' : 'bn'; try { localStorage.setItem('gf-lang', LANG); } catch(e){} route(); };
+Promise.all([loadWorld(), loadWx(), loadAq(), loadFl(), loadEq(), loadVideos()]).then(route);
 }
 </script>
