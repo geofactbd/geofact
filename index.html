@@ -356,7 +356,7 @@ function thumb(kind){
   };
   return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">${T[kind] || T.flood}</svg>`;
 }
-const postCard = p => `<a class="post" href="#post-${p.id}"><div class="thumb">${p.yt ? `<img src="https://i.ytimg.com/vi/${p.yt}/hqdefault.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.remove()">` : ''}${thumb(p.fig)}<span class="play">▶ Video + article</span></div><span class="tag">${esc(T(p.subj, SUBJ_BN[p.subj]))}</span><h3>${esc(p.title)}</h3><p>${esc(p.sum)}</p></a>`;
+const postCard = p => `<a class="post" href="#post-${p.id}"><div class="thumb">${p.yt ? `<img src="https://i.ytimg.com/vi/${p.yt}/hqdefault.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.remove()">` : ''}${thumb(p.fig)}${p.yt ? `<span class="play">▶ ${T('Watch on YouTube', 'YouTube-এ দেখুন')}</span>` : ''}</div><span class="tag">${esc(T(p.subj, SUBJ_BN[p.subj]))}</span><h3>${esc(p.title)}</h3><p>${esc(p.sum)}</p></a>`;
 const srcBadge = live => live ? `<span class="src live"><i></i>${T('Live data', 'লাইভ তথ্য')}</span>` : `<span class="src sample"><i></i>${T('Sample data: live feeds turn on when the site is hosted', 'নমুনা তথ্য: সাইট হোস্ট হলে লাইভ তথ্য চালু হবে')}</span>`;
 
 function pageHome(){
